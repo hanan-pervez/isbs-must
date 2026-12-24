@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irfan Shaheed Blood Society (ISBS) — MUST, Mirpur</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Source Serif 4 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            isbs: {
+              blue: '#0B2D78',
+              blueDark: '#071F54',
+              blueLight: '#1342A6',
+              red: '#C8102E',
+              redHover: '#A30B24',
+              maroon: '#5A0812',
+              bg: '#F6F8FB'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F6F8FB;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-editorial {
+      font-family: 'Source Serif 4', Georgia, serif;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #071F54 0%, #0B2D78 58%, #103A94 100%);
+    }
+
+    .panel-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+    }
+
+    .input-field {
+      width: 100%;
+      border: 1px solid #CBD5E1;
+      border-radius: 0.5rem;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.875rem;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #0B2D78;
+      box-shadow: 0 0 0 3px rgba(11, 45, 120, 0.12);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter { animation: fadeSlide 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== SLIM TOP UTILITY BAR ==================== -->
+  <div class="bg-isbs-maroon text-white text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-4 truncate">
+        <a href="mailto:info@isbs-must.org" class="hover:underline flex items-center gap-1.5">
+          <i class="fa-regular fa-envelope"></i>
+          <span>info@isbs-must.org</span>
+        </a>
+        <span class="hidden sm:inline text-white/40">|</span>
+        <span class="hidden sm:inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-phone-volume"></i>
+          <span>Emergency Helpline: +92 345 500 2026</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <span id="dbStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/90">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Connecting DB
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY WHITE NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Top-Left Circular ISBS Logo -->
+        <button onclick="switchPanel('public'); switchPublicTab('home');" class="flex items-center gap-3 text-left focus:outline-none group">
+          <svg viewBox="0 0 120 120" width="44" height="44" class="flex-shrink-0" aria-label="ISBS Logo">
+            <defs>
+              <linearGradient id="isbsBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1342A6" />
+                <stop offset="100%" stop-color="#071F54" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="url(#isbsBlueGrad)" stroke="#5A0812" stroke-width="6" />
+            <polyline points="12,64 32,64 39,50 46,77 53,42 60,64 68,64 74,54 80,73 86,52 92,64 108,64"
+              fill="none" stroke="#C8102E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M60,24 C60,24 41,51 41,68 C41,79 49.5,87 60,87 C70.5,87 79,79 79,68 C79,51 60,24 60,24 Z"
+              fill="#C8102E" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.35" />
+            <text x="60" y="103" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">ISBS</text>
+          </svg>
+          <div>
+            <div class="font-bold text-slate-900 text-sm sm:text-base leading-tight group-hover:text-isbs-blue transition">
+              Irfan Shaheed Blood Society
+            </div>
+            <div class="text-xs font-medium text-slate-500">
+              MUST Mirpur
+            </div>
+          </div>
+        </button>
+
+        <!-- Primary Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <button onclick="switchPanel('public'); switchPublicTab('home');" data-pub-tab="home" class="pub-nav-btn px-3 py-2 rounded-md text-sm font-medium transition">Home</button>
+          <button onclick="switchPanel('public'); switchPublicTab('find-donors');" data-pub-tab="find-donors" class="pub-nav-btn px-3 py-2 rounded-md text-sm font-medium transition">Find Donors</button>
+          <button onclick="switchPanel('public'); switchPublicTab('requests');" data-pub-tab="requests" class="pub-nav-btn px-3 py-2 rounded-md text-sm font-medium transition">Blood Requests</button>
+          <button onclick="switchPanel('public'); switchPublicTab('donate');" data-pub-tab="donate" class="pub-nav-btn px-3 py-2 rounded-md text-sm font-medium transition">Donate</button>
+          <button onclick="switchPanel('public'); switchPublicTab('drives');" data-pub-tab="drives" class="pub-nav-btn px-3 py-2 rounded-md text-sm font-medium transition">Drives</button>
+          <button onclick="switchPanel('public'); switchPublicTab('about');" data-pub-tab="about" class="pub-nav-btn px-3 py-2 rounded-md text-sm font-medium transition">About &amp; Leads</button>
+        </nav>
+
+        <!-- Admin Panel Button & Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <button onclick="switchPanel('admin')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold border border-isbs-blue text-isbs-blue hover:bg-isbs-blue hover:text-white transition">
+            <i class="fa-solid fa-lock text-xs"></i>
+            <span>Admin Panel</span>
+          </button>
+          <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-md border border-slate-200 text-slate-700" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobileNav" class="hidden lg:hidden pb-3 pt-2 border-t border-slate-100 space-y-1">
+        <button onclick="switchPanel('public'); switchPublicTab('home'); toggleMobileNav();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Home</button>
+        <button onclick="switchPanel('public'); switchPublicTab('find-donors'); toggleMobileNav();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Find Donors</button>
+        <button onclick="switchPanel('public'); switchPublicTab('requests'); toggleMobileNav();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Blood Requests</button>
+        <button onclick="switchPanel('public'); switchPublicTab('donate'); toggleMobileNav();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Donate</button>
+        <button onclick="switchPanel('public'); switchPublicTab('drives'); toggleMobileNav();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">Drives</button>
+        <button onclick="switchPanel('public'); switchPublicTab('about'); toggleMobileNav();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-700 hover:bg-slate-100">About &amp; Leads</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PUBLIC PORTAL (FOR ALL) ==================== -->
+  <main id="panel-public" class="flex-1">
+
+    <!-- 1. HOME VIEW (Blood.pk-inspired structure) -->
+    <div id="pub-home" class="pub-section">
+      <!-- HERO SECTION -->
+      <section class="hero-gradient text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold tracking-wider uppercase mb-4">
+              MUST Mirpur's Blood Donor Network
+            </span>
+            <h1 class="font-editorial text-3xl sm:text-5xl font-bold leading-tight mb-4">
+              Every Drop Counts. Donate Blood, Save Lives.
+            </h1>
+            <p class="text-blue-100 text-base sm:text-lg leading-relaxed mb-7 max-w-2xl">
+              Connecting voluntary student and community blood donors with urgent hospital needs across Mirpur, Chakswari, Dadyal, Bhimber, Kotli, and all of AJK.
+            </p>
+            <div class="flex flex-wrap gap-3 mb-10">
+              <button onclick="switchPublicTab('donate')" class="px-5 py-2.5 rounded-md bg-isbs-red hover:bg-isbs-redHover text-white text-sm font-semibold transition inline-flex items-center gap-2 shadow-sm">
+                <i class="fa-solid fa-heart-pulse"></i> Become a Donor
+              </button>
+              <button onclick="openModal('requestModal')" class="px-5 py-2.5 rounded-md bg-white text-isbs-blue hover:bg-slate-100 text-sm font-semibold transition inline-flex items-center gap-2 shadow-sm">
+                <i class="fa-solid fa-droplet text-isbs-red"></i> Request Blood
+              </button>
+            </div>
+          </div>
+
+          <!-- EMBEDDED "FIND A DONOR" SEARCH BAR -->
+          <div class="bg-white text-slate-900 rounded-xl shadow-lg p-4 sm:p-5 max-w-4xl border border-slate-200">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-magnifying-glass text-isbs-blue"></i> Find a Donor
+            </div>
+            <form onsubmit="handleHeroSearch(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-4">
+                <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Blood Group</label>
+                <select id="heroSearchGroup" class="input-field">
+                  <option value="ALL">All Blood Groups</option>
+                  <option value="A+">A+</option><option value="A-">A-</option>
+                  <option value="B+">B+</option><option value="B-">B-</option>
+                  <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                  <option value="O+">O+</option><option value="O-">O-</option>
+                </select>
+              </div>
+              <div class="sm:col-span-5">
+                <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">City / Area</label>
+                <select id="heroSearchCity" class="input-field">
+                  <option value="ALL">All areas</option>
+                  <option value="Mirpur">Mirpur</option>
+                  <option value="MUST Campus">MUST Campus</option>
+                  <option value="New City Mirpur">New City Mirpur</option>
+                  <option value="Chakswari">Chakswari</option>
+                  <option value="Dadyal">Dadyal</option>
+                  <option value="Islamgarh">Islamgarh</option>
+                  <option value="Jatlan">Jatlan</option>
+                  <option value="Bhimber">Bhimber</option>
+                  <option value="Kotli">Kotli</option>
+                </select>
+              </div>
+              <div class="sm:col-span-3 flex items-end">
+                <button type="submit" class="w-full py-2.5 px-4 rounded-md bg-isbs-blue hover:bg-isbs-blueDark text-white text-sm font-semibold transition">
+                  Search donors
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 3 CLEAN STAT COUNTERS -->
+          <div class="grid grid-cols-3 gap-4 sm:gap-8 max-w-2xl mt-8 pt-6 border-t border-white/15">
+            <div>
+              <div id="statDonors" class="text-2xl sm:text-3xl font-bold text-white">0</div>
+              <div class="text-xs sm:text-sm text-blue-100 mt-0.5">Registered Donors</div>
+            </div>
+            <div>
+              <div id="statRequests" class="text-2xl sm:text-3xl font-bold text-white">0</div>
+              <div class="text-xs sm:text-sm text-blue-100 mt-0.5">Open Requests</div>
+            </div>
+            <div>
+              <div id="statAreas" class="text-2xl sm:text-3xl font-bold text-white">0</div>
+              <div class="text-xs sm:text-sm text-blue-100 mt-0.5">Areas Covered</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. REQUESTS FOR BLOOD SECTION -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900">Requests for Blood</h2>
+            <p class="text-sm text-slate-600 mt-1">Open hospital cases across Mirpur &amp; AJK. Contact numbers are masked publicly.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="openModal('requestModal')" class="px-4 py-2 rounded-md bg-isbs-red hover:bg-isbs-redHover text-white text-xs sm:text-sm font-semibold transition">
+              Request blood
+            </button>
+            <button onclick="switchPublicTab('requests')" class="text-sm font-semibold text-isbs-blue hover:underline whitespace-nowrap">
+              See all requests &rarr;
+            </button>
+          </div>
+        </div>
+        <div id="homeRequestsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- 3. BE A BLOOD DONOR SECTION -->
+      <section class="bg-white border-y border-slate-200 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+            <div>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900">Be a Blood Donor</h2>
+              <p class="text-sm text-slate-600 mt-1">Verified volunteers ready to help when an emergency arises.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="switchPublicTab('donate')" class="px-4 py-2 rounded-md bg-isbs-blue hover:bg-isbs-blueDark text-white text-xs sm:text-sm font-semibold transition">
+                Register yourself
+              </button>
+              <button onclick="switchPublicTab('find-donors')" class="text-sm font-semibold text-isbs-blue hover:underline whitespace-nowrap">
+                Find donors &rarr;
+              </button>
+            </div>
+          </div>
+          <div id="homeDonorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- 4. HOW IT WORKS (3 STEPS) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900">How It Works</h2>
+          <p class="text-sm text-slate-600 mt-1">Simple, private, and coordinated directly through our student society.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="panel-card p-6">
+            <div class="w-10 h-10 rounded-full bg-isbs-blue text-white font-bold text-sm flex items-center justify-center mb-4">1</div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Register as a donor</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Create your donor profile with your blood group and area. Your phone number stays private until you choose to help.</p>
+          </div>
+          <div class="panel-card p-6">
+            <div class="w-10 h-10 rounded-full bg-isbs-red text-white font-bold text-sm flex items-center justify-center mb-4">2</div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Get matched</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Nearby patient requests are matched to your blood group and city so help reaches hospitals without delay.</p>
+          </div>
+          <div class="panel-card p-6">
+            <div class="w-10 h-10 rounded-full bg-isbs-maroon text-white font-bold text-sm flex items-center justify-center mb-4">3</div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Save a life</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Connect with the patient's family through our coordinators, donate safely, and automatically track your 90-day history.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BROWSE BY BLOOD GROUP (8 INTERACTIVE TILES) -->
+      <section class="bg-white border-y border-slate-200 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900">Browse by Blood Group</h2>
+            <p class="text-sm text-slate-600 mt-1">Select a blood group to filter available donors immediately.</p>
+          </div>
+          <div id="bloodGroupTiles" class="grid grid-cols-4 sm:grid-cols-8 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- 6. EXECUTIVE COMMITTEE / SOCIETY LEADS (SESSION 2026–2027) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900">Executive Committee (Session 2026–2027)</h2>
+            <p class="text-sm text-slate-600 mt-1">Student office bearers leading Irfan Shaheed Blood Society at MUST.</p>
+          </div>
+          <button onclick="switchPublicTab('about')" class="text-sm font-semibold text-isbs-blue hover:underline whitespace-nowrap">
+            About the society &rarr;
+          </button>
+        </div>
+        <div id="homeLeadsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- 7. URGENT CTA BANNER -->
+      <section class="bg-isbs-maroon text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold">Need blood urgently?</h2>
+            <p class="text-red-100 text-sm sm:text-base mt-1.5 max-w-2xl">
+              Post a request and verified donors in Mirpur &amp; AJK will see it immediately.
+            </p>
+          </div>
+          <button onclick="openModal('requestModal')" class="px-6 py-3 rounded-md bg-white text-isbs-maroon hover:bg-slate-100 font-bold text-sm transition whitespace-nowrap shadow">
+            Post an emergency request
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- SUB-VIEW: FIND DONORS -->
+    <section id="pub-find-donors" class="pub-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+        <div>
+          <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900">Find Donors</h1>
+          <p class="text-sm text-slate-600 mt-1">Filter verified donors by blood group, area, and 90-day eligibility. Phone numbers are masked publicly.</p>
+        </div>
+        <button onclick="switchPublicTab('donate')" class="px-4 py-2.5 rounded-md bg-isbs-blue hover:bg-isbs-blueDark text-white text-sm font-semibold transition">
+          + Register as Donor
+        </button>
+      </div>
+
+      <div class="panel-card p-4 mb-6 grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Blood Group</label>
+          <select id="donorFilterGroup" onchange="renderFindDonors()" class="input-field">
+            <option value="ALL">All Blood Groups</option>
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">City / Area</label>
+          <select id="donorFilterCity" onchange="renderFindDonors()" class="input-field">
+            <option value="ALL">All areas</option>
+            <option value="Mirpur">Mirpur</option>
+            <option value="MUST Campus">MUST Campus</option>
+            <option value="New City Mirpur">New City Mirpur</option>
+            <option value="Chakswari">Chakswari</option>
+            <option value="Dadyal">Dadyal</option>
+            <option value="Islamgarh">Islamgarh</option>
+            <option value="Jatlan">Jatlan</option>
+            <option value="Bhimber">Bhimber</option>
+            <option value="Kotli">Kotli</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Availability</label>
+          <select id="donorFilterAvail" onchange="renderFindDonors()" class="input-field">
+            <option value="ALL">All Donors</option>
+            <option value="READY">Ready to Donate</option>
+            <option value="COOLDOWN">In 90-Day Cooldown</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button onclick="resetDonorFilters()" class="w-full py-2.5 px-3 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <div id="findDonorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SUB-VIEW: BLOOD REQUESTS -->
+    <section id="pub-requests" class="pub-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+        <div>
+          <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900">Blood Requests Board</h1>
+          <p class="text-sm text-slate-600 mt-1">All active and fulfilled hospital blood requests synced in real time.</p>
+        </div>
+        <button onclick="openModal('requestModal')" class="px-4 py-2.5 rounded-md bg-isbs-red hover:bg-isbs-redHover text-white text-sm font-semibold transition">
+          + Request Blood
+        </button>
+      </div>
+
+      <div class="panel-card p-4 mb-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Blood Group</label>
+          <select id="reqFilterGroup" onchange="renderRequestsBoard()" class="input-field">
+            <option value="ALL">All Blood Groups</option>
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Urgency</label>
+          <select id="reqFilterUrgency" onchange="renderRequestsBoard()" class="input-field">
+            <option value="ALL">All Urgencies</option>
+            <option value="Critical">Critical</option>
+            <option value="Urgent">Urgent</option>
+            <option value="Normal">Normal</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-500 mb-1">Status</label>
+          <select id="reqFilterStatus" onchange="renderRequestsBoard()" class="input-field">
+            <option value="ALL">All Statuses</option>
+            <option value="Open">Open</option>
+            <option value="Fulfilled">Fulfilled</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="requestsBoardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SUB-VIEW: DONATE / REGISTER -->
+    <section id="pub-donate" class="pub-section hidden max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="panel-card p-6 sm:p-8">
+        <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mb-1">Become a Blood Donor</h1>
+        <p class="text-sm text-slate-600 mb-6">Register with Irfan Shaheed Blood Society (MUST). Your contact number stays masked on all public pages and is only visible to authorized society coordinators.</p>
+
+        <form onsubmit="handleAddDonor(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Full Name *</label>
+              <input name="fullName" required type="text" placeholder="e.g. Ali Hassan" class="input-field" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Roll No / Department *</label>
+              <input name="department" required type="text" placeholder="e.g. FA23-BCS-012" class="input-field" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Blood Group *</label>
+              <select name="bloodGroup" required class="input-field">
+                <option value="A+">A+</option><option value="A-">A-</option>
+                <option value="B+">B+</option><option value="B-">B-</option>
+                <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                <option value="O+">O+</option><option value="O-">O-</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">City / Area *</label>
+              <select name="city" required class="input-field">
+                <option value="Mirpur">Mirpur</option>
+                <option value="MUST Campus">MUST Campus</option>
+                <option value="New City Mirpur">New City Mirpur</option>
+                <option value="Chakswari">Chakswari</option>
+                <option value="Dadyal">Dadyal</option>
+                <option value="Islamgarh">Islamgarh</option>
+                <option value="Jatlan">Jatlan</option>
+                <option value="Bhimber">Bhimber</option>
+                <option value="Kotli">Kotli</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Phone Number *</label>
+              <input name="phone" required type="text" placeholder="03XX-XXXXXXX" class="input-field" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Last Donation Date (optional)</label>
+              <input name="lastDonationDate" id="donorLastDateInput" onchange="previewEligibility()" type="date" class="input-field" />
+            </div>
+          </div>
+          <div id="eligibilityPreview" class="text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-md px-3 py-2.5">
+            Eligibility: Ready to donate today (90-day standard requirement met).
+          </div>
+          <button type="submit" class="w-full py-3 rounded-md bg-isbs-blue hover:bg-isbs-blueDark text-white text-sm font-semibold transition">
+            Complete Donor Registration
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SUB-VIEW: CAMPUS BLOOD DRIVES -->
+    <section id="pub-drives" class="pub-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="border-b border-slate-200 pb-4 mb-6">
+        <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900">Campus Blood Drives</h1>
+        <p class="text-sm text-slate-600 mt-1">Upcoming and completed blood donation camps hosted by ISBS at MUST.</p>
+      </div>
+      <div id="drivesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SUB-VIEW: ABOUT & LEADS -->
+    <section id="pub-about" class="pub-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+      <div class="panel-card p-6 sm:p-8 max-w-4xl">
+        <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mb-3">About Irfan Shaheed Blood Society</h1>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+          Irfan Shaheed Blood Society (ISBS) is a voluntary, student-run humanitarian organization at Mirpur University of Science and Technology (MUST), Mirpur, AJK. Our mission is to ensure timely access to safe blood for patients across local hospitals including DHQ Hospital Mirpur, CMH Mirpur, and surrounding districts.
+        </p>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          We maintain a live, verified registry of student and community donors while upholding strict donor privacy and the medically recommended 90-day donation interval.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-editorial text-2xl font-bold text-slate-900 mb-5">Executive Committee (Session 2026–2027)</h2>
+        <div id="aboutLeadsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ADMIN PANEL (PASSCODE: must2026) ==================== -->
+  <section id="panel-admin" class="hidden flex-1 bg-isbs-bg">
+    <!-- Login Screen -->
+    <div id="adminLoginView" class="max-w-md mx-auto px-4 py-16">
+      <div class="panel-card p-8">
+        <div class="w-11 h-11 rounded-lg bg-isbs-blue/10 text-isbs-blue flex items-center justify-center mb-4">
+          <i class="fa-solid fa-shield-halved text-lg"></i>
+        </div>
+        <h1 class="font-editorial text-2xl font-bold text-slate-900 mb-1">Admin Panel</h1>
+        <p class="text-sm text-slate-600 mb-6">Enter the coordinator passcode to manage requests, donors, drives, and society leads.</p>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Passcode</label>
+            <input id="adminPasscodeInput" type="password" required placeholder="Enter passcode" class="input-field" />
+            <p class="text-xs text-slate-500 mt-1.5">Passcode: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-800">must2026</code></p>
+          </div>
+          <div id="adminLoginError" class="hidden text-xs font-medium text-isbs-red bg-red-50 border border-red-200 rounded-md px-3 py-2">
+            Invalid passcode. Please try again.
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="flex-1 py-2.5 rounded-md bg-isbs-blue hover:bg-isbs-blueDark text-white text-sm font-semibold transition">
+              Sign In
+            </button>
+            <button type="button" onclick="switchPanel('public')" class="px-4 py-2.5 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium">
+              Back
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Admin Sidebar Workspace -->
+    <div id="adminWorkspaceView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-isbs-blue">Authorized Coordinator Console</span>
+          <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900">ISBS Database Administration</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="switchPanel('public')" class="px-3.5 py-2 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-medium">
+            &larr; Public Portal
+          </button>
+          <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <aside class="lg:col-span-3">
+          <div class="panel-card p-2 space-y-1">
+            <button onclick="switchAdminTab('requests')" data-adm-tab="requests" class="adm-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-medium text-left transition">
+              <i class="fa-solid fa-droplet w-4"></i> Blood Requests
+            </button>
+            <button onclick="switchAdminTab('donors')" data-adm-tab="donors" class="adm-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-medium text-left transition">
+              <i class="fa-solid fa-users w-4"></i> Donors Registry
+            </button>
+            <button onclick="switchAdminTab('drives')" data-adm-tab="drives" class="adm-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-medium text-left transition">
+              <i class="fa-solid fa-calendar-days w-4"></i> Blood Drives
+            </button>
+            <button onclick="switchAdminTab('leads')" data-adm-tab="leads" class="adm-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-medium text-left transition">
+              <i class="fa-solid fa-user-tie w-4"></i> Leadership / Leads
+            </button>
+          </div>
+        </aside>
+
+        <div class="lg:col-span-9">
+          <!-- ADMIN: REQUESTS -->
+          <div id="adm-requests" class="adm-section panel-card overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-bold text-slate-900">Blood Requests (Unmasked Contacts)</h2>
+              <div class="flex items-center gap-2">
+                <button onclick="exportRequestsCSV()" class="px-3 py-1.5 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
+                  <i class="fa-solid fa-file-csv mr-1"></i> Export CSV
+                </button>
+                <button onclick="openModal('requestModal')" class="px-3 py-1.5 rounded-md bg-isbs-red hover:bg-isbs-redHover text-white text-xs font-semibold">
+                  + Add Request
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-white">
+                  <tr>
+                    <th class="py-3 px-4">Patient / Hospital</th>
+                    <th class="py-3 px-4">Group</th>
+                    <th class="py-3 px-4">Urgency</th>
+                    <th class="py-3 px-4">Phone (Full)</th>
+                    <th class="py-3 px-4">Status</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminRequestsBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN: DONORS -->
+          <div id="adm-donors" class="adm-section hidden panel-card overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-bold text-slate-900">Donors Registry (Unmasked Contacts)</h2>
+              <div class="flex items-center gap-2">
+                <input id="adminDonorSearch" oninput="renderAdminDonors()" type="text" placeholder="Search donors..." class="input-field py-1.5 text-xs sm:w-44" />
+                <button onclick="exportDonorsCSV()" class="px-3 py-1.5 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold whitespace-nowrap">
+                  <i class="fa-solid fa-file-csv mr-1"></i> Export CSV
+                </button>
+                <button onclick="openModal('adminDonorModal')" class="px-3 py-1.5 rounded-md bg-isbs-blue hover:bg-isbs-blueDark text-white text-xs font-semibold whitespace-nowrap">
+                  + Add Donor
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-white">
+                  <tr>
+                    <th class="py-3 px-4">Donor / Area</th>
+                    <th class="py-3 px-4">Group</th>
+                    <th class="py-3 px-4">Phone (Full)</th>
+                    <th class="py-3 px-4">Last Donated</th>
+                    <th class="py-3 px-4">Units</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminDonorsBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN: DRIVES -->
+          <div id="adm-drives" class="adm-section hidden panel-card overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+              <h2 class="font-bold text-slate-900">Campus Blood Drives</h2>
+              <button onclick="openModal('driveModal')" class="px-3 py-1.5 rounded-md bg-isbs-blue hover:bg-isbs-blueDark text-white text-xs font-semibold">
+                + Add Drive
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="border-b border-slate-200 text-xs uppercase text-slate-500 bg-white">
+                  <tr>
+                    <th class="py-3 px-4">Drive Title</th>
+                    <th class="py-3 px-4">Date &amp; Venue</th>
+                    <th class="py-3 px-4">Registered</th>
+                    <th class="py-3 px-4">Status</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminDrivesBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN: LEADS -->
+          <div id="adm-leads" class="adm-section hidden panel-card overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 bg-slate-50">
+              <h2 class="font-bold text-slate-900">Leadership Team / Leads (Session 2026–2027)</h2>
+            </div>
+            <div id="adminLeadsList" class="divide-y divide-slate-200"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CLEAN DARK NAVY FOOTER ==================== -->
+  <footer class="bg-isbs-blueDark text-blue-100 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <div class="font-bold text-white text-base mb-2">Irfan Shaheed Blood Society</div>
+          <p class="text-xs text-blue-200 leading-relaxed mb-3">
+            Mirpur University of Science and Technology (MUST), Mirpur, AJK. Voluntary blood donor registry serving hospitals across the region.
+          </p>
+          <div class="text-xs text-white font-semibold">Helpline: +92 345 500 2026</div>
+        </div>
+        <div>
+          <div class="font-semibold text-white text-sm mb-3">Navigate</div>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="switchPanel('public'); switchPublicTab('home');" class="hover:text-white transition">Home</button></li>
+            <li><button onclick="switchPanel('public'); switchPublicTab('find-donors');" class="hover:text-white transition">Find Donors</button></li>
+            <li><button onclick="switchPanel('public'); switchPublicTab('requests');" class="hover:text-white transition">Blood Requests</button></li>
+            <li><button onclick="switchPanel('public'); switchPublicTab('drives');" class="hover:text-white transition">Campus Drives</button></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold text-white text-sm mb-3">Get Involved</div>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="switchPanel('public'); switchPublicTab('donate');" class="hover:text-white transition">Become a Donor</button></li>
+            <li><button onclick="openModal('requestModal')" class="hover:text-white transition">Post Emergency Request</button></li>
+            <li><button onclick="switchPanel('public'); switchPublicTab('about');" class="hover:text-white transition">Executive Committee</button></li>
+            <li><button onclick="switchPanel('admin')" class="hover:text-white transition">Admin Panel</button></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold text-white text-sm mb-3">Directories</div>
+          <ul class="space-y-2 text-xs">
+            <li><button onclick="filterDonorsByGroup('O-')" class="hover:text-white transition">O- Negative Donors</button></li>
+            <li><button onclick="filterDonorsByGroup('B+')" class="hover:text-white transition">B+ Positive Donors</button></li>
+            <li><button onclick="filterDonorsByGroup('A+')" class="hover:text-white transition">A+ Positive Donors</button></li>
+            <li><button onclick="filterDonorsByGroup('AB+')" class="hover:text-white transition">AB+ Positive Donors</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200">
+        <div>&copy; 2026 Irfan Shaheed Blood Society, MUST. All rights reserved.</div>
+        <div>Mirpur, Azad Jammu &amp; Kashmir</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Post Blood Request Modal -->
+  <div id="requestModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-lg w-full border border-slate-200 shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900">Post Blood Request</h3>
+        <button onclick="closeModal('requestModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleAddRequest(event)" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Patient Name *</label>
+            <input name="patientName" required type="text" placeholder="Full name" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Blood Group *</label>
+            <select name="bloodGroup" required class="input-field">
+              <option value="A+">A+</option><option value="A-">A-</option>
+              <option value="B+">B+</option><option value="B-">B-</option>
+              <option value="AB+">AB+</option><option value="AB-">AB-</option>
+              <option value="O+">O+</option><option value="O-">O-</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Units Needed *</label>
+            <input name="units" required type="number" min="1" max="12" value="1" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Hospital *</label>
+            <input name="hospital" required type="text" placeholder="e.g. DHQ Hospital Mirpur" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">City / Area *</label>
+            <select name="city" required class="input-field">
+              <option value="Mirpur">Mirpur</option>
+              <option value="MUST Campus">MUST Campus</option>
+              <option value="New City Mirpur">New City Mirpur</option>
+              <option value="Chakswari">Chakswari</option>
+              <option value="Dadyal">Dadyal</option>
+              <option value="Islamgarh">Islamgarh</option>
+              <option value="Jatlan">Jatlan</option>
+              <option value="Bhimber">Bhimber</option>
+              <option value="Kotli">Kotli</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Urgency *</label>
+            <select name="urgency" required class="input-field">
+              <option value="Critical">Critical</option>
+              <option value="Urgent">Urgent</option>
+              <option value="Normal">Normal</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Attendant Phone *</label>
+            <input name="phone" required type="text" placeholder="03XX-XXXXXXX" class="input-field" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('requestModal')" class="px-4 py-2 rounded-md border border-slate-300 text-sm font-medium text-slate-700">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-md bg-isbs-red hover:bg-isbs-redHover text-white text-sm font-semibold">Post Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Add Donor Modal -->
+  <div id="adminDonorModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-lg w-full border border-slate-200 shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900">Add Donor Record</h3>
+        <button onclick="closeModal('adminDonorModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleAddDonor(event, true)" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Full Name *</label>
+            <input name="fullName" required type="text" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Roll No / Dept *</label>
+            <input name="department" required type="text" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Blood Group *</label>
+            <select name="bloodGroup" class="input-field">
+              <option value="A+">A+</option><option value="A-">A-</option>
+              <option value="B+">B+</option><option value="B-">B-</option>
+              <option value="AB+">AB+</option><option value="AB-">AB-</option>
+              <option value="O+">O+</option><option value="O-">O-</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">City / Area *</label>
+            <select name="city" class="input-field">
+              <option value="Mirpur">Mirpur</option>
+              <option value="MUST Campus">MUST Campus</option>
+              <option value="New City Mirpur">New City Mirpur</option>
+              <option value="Chakswari">Chakswari</option>
+              <option value="Dadyal">Dadyal</option>
+              <option value="Islamgarh">Islamgarh</option>
+              <option value="Jatlan">Jatlan</option>
+              <option value="Bhimber">Bhimber</option>
+              <option value="Kotli">Kotli</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Phone *</label>
+            <input name="phone" required type="text" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Last Donation Date</label>
+            <input name="lastDonationDate" type="date" class="input-field" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('adminDonorModal')" class="px-4 py-2 rounded-md border border-slate-300 text-sm font-medium text-slate-700">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-md bg-isbs-blue hover:bg-isbs-blueDark text-white text-sm font-semibold">Save Donor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Drive Modal -->
+  <div id="driveModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-lg w-full border border-slate-200 shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900">Add Campus Blood Drive</h3>
+        <button onclick="closeModal('driveModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleAddDrive(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Title *</label>
+          <input name="title" required type="text" placeholder="e.g. Spring Blood Camp 2027" class="input-field" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Date *</label>
+            <input name="date" required type="date" class="input-field" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Registrations</label>
+            <input name="registrations" type="number" min="0" value="0" class="input-field" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Venue *</label>
+          <input name="venue" required type="text" placeholder="e.g. MUST City Campus Lawn" class="input-field" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Status *</label>
+          <select name="status" class="input-field">
+            <option value="Upcoming">Upcoming</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('driveModal')" class="px-4 py-2 rounded-md border border-slate-300 text-sm font-medium text-slate-700">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-md bg-isbs-blue hover:bg-isbs-blueDark text-white text-sm font-semibold">Save Drive</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, addDoc, updateDoc, deleteDoc,
+      onSnapshot, getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const ADMIN_PASSCODE = 'must2026';
+    const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+    let isAdminAuthenticated = false;
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'isbs-must-bloodpk';
+
+    let requestsData = [];
+    let donorsData = [];
+    let drivesData = [];
+    let leadsData = [];
+
+    const SEED_REQUESTS = [
+      {
+        patientName: 'Muhammad Tariq',
+        bloodGroup: 'O-',
+        units: 2,
+        hospital: 'DHQ Hospital Mirpur',
+        city: 'Mirpur',
+        urgency: 'Critical',
+        phone: '03455124821',
+        status: 'Open',
+        createdAt: new Date(Date.now() - 2 * 3600 * 1000).toISOString()
+      },
+      {
+        patientName: 'Ayesha Bibi',
+        bloodGroup: 'B+',
+        units: 1,
+        hospital: 'CMH Mirpur',
+        city: 'Mirpur',
+        urgency: 'Urgent',
+        phone: '03015987654',
+        status: 'Open',
+        createdAt: new Date(Date.now() - 6 * 3600 * 1000).toISOString()
+      },
+      {
+        patientName: 'Kamran Ahmed',
+        bloodGroup: 'A+',
+        units: 2,
+        hospital: 'THQ Hospital Chakswari',
+        city: 'Chakswari',
+        urgency: 'Normal',
+        phone: '03125544332',
+        status: 'Open',
+        createdAt: new Date(Date.now() - 12 * 3600 * 1000).toISOString()
+      }
+    ];
+
+    const SEED_DONORS = [
+      { fullName: 'Hamza Altaf', department: 'FA23-BCS-014', bloodGroup: 'O-', city: 'Mirpur', phone: '03455667788', lastDonationDate: '2026-06-15', totalDonations: 4 },
+      { fullName: 'Zainab Malik', department: 'SP24-BSE-021', bloodGroup: 'B+', city: 'MUST Campus', phone: '03005112233', lastDonationDate: '', totalDonations: 1 },
+      { fullName: 'Usman Dar', department: 'FA22-BEE-009', bloodGroup: 'A+', city: 'Chakswari', phone: '03155443322', lastDonationDate: '2026-11-20', totalDonations: 3 },
+      { fullName: 'Saad Mehmood', department: 'FA23-BME-032', bloodGroup: 'AB+', city: 'Dadyal', phone: '03335998877', lastDonationDate: '2026-08-01', totalDonations: 2 },
+      { fullName: 'Talha Qadir', department: 'FA23-BCS-088', bloodGroup: 'O+', city: 'Bhimber', phone: '03465119900', lastDonationDate: '2026-07-10', totalDonations: 2 },
+      { fullName: 'Arsalan Raja', department: 'SP23-BBA-017', bloodGroup: 'A-', city: 'Kotli', phone: '03025778811', lastDonationDate: '', totalDonations: 0 }
+    ];
+
+    const SEED_DRIVES = [
+      { title: 'Winter Blood Donation Camp 2026', date: '2026-12-30', venue: 'MUST City Campus Main Lawn', registrations: 72, status: 'Upcoming' },
+      { title: 'Thalassemia Support Blood Drive', date: '2027-02-15', venue: 'Bhimber Road Campus Auditorium', registrations: 45, status: 'Upcoming' },
+      { title: 'Autumn Semester Camp', date: '2026-10-12', venue: 'DHQ Hospital Mirpur Collaboration', registrations: 118, status: 'Completed' }
+    ];
+
+    const SEED_LEADS = [
+      { name: 'Bilal Javed Khan', role: 'President', session: 'Session 2026–2027', imageUrl: 'https://randomuser.me/api/portraits/men/32.jpg', order: 1 },
+      { name: 'Fawad Razzaq', role: 'Vice President', session: 'Session 2026–2027', imageUrl: 'https://randomuser.me/api/portraits/men/45.jpg', order: 2 },
+      { name: 'Ikram Qureshi', role: 'General Secretary', session: 'Session 2026–2027', imageUrl: 'https://randomuser.me/api/portraits/men/64.jpg', order: 3 }
+    ];
+
+    // Helpers
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function maskPhone(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (digits.length < 7) return '03XX-XXX0000';
+      return `03XX-XXX${digits.slice(-4)}`;
+    }
+
+    function getEligibility(dateStr) {
+      if (!dateStr) return { eligible: true, remaining: 0 };
+      const last = new Date(dateStr);
+      if (isNaN(last.getTime())) return { eligible: true, remaining: 0 };
+      const daysAgo = Math.floor((Date.now() - last.getTime()) / (1000 * 60 * 60 * 24));
+      return daysAgo >= 90 ? { eligible: true, remaining: 0 } : { eligible: false, remaining: 90 - daysAgo };
+    }
+
+    function csvCell(val) {
+      let s = String(val ?? '');
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function initialsFromName(name) {
+      return String(name || 'ISBS').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+    }
+
+    function showToast(msg, type = 'success') {
+      const c = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      div.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-md shadow-lg text-xs font-medium flex items-center gap-2 ${type === 'error' ? 'bg-isbs-red text-white' : 'bg-slate-900 text-white'}`;
+      div.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-check'}"></i><span>${escapeHtml(msg)}</span>`;
+      c.appendChild(div);
+      setTimeout(() => div.remove(), 3000);
+    }
+
+    // Navigation
+    window.switchPanel = function(panel) {
+      document.getElementById('panel-public').classList.toggle('hidden', panel !== 'public');
+      document.getElementById('panel-admin').classList.toggle('hidden', panel !== 'admin');
+      if (panel === 'admin') {
+        document.getElementById('adminLoginView').classList.toggle('hidden', isAdminAuthenticated);
+        document.getElementById('adminWorkspaceView').classList.toggle('hidden', !isAdminAuthenticated);
+        if (isAdminAuthenticated) switchAdminTab('requests');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.switchPublicTab = function(tab) {
+      document.querySelectorAll('.pub-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`pub-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.pub-nav-btn').forEach(btn => {
+        const active = btn.dataset.pubTab === tab;
+        btn.className = active
+          ? 'pub-nav-btn px-3 py-2 rounded-md text-sm font-semibold text-isbs-blue bg-blue-50 transition'
+          : 'pub-nav-btn px-3 py-2 rounded-md text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.switchAdminTab = function(tab) {
+      document.querySelectorAll('.adm-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`adm-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.adm-nav-btn').forEach(btn => {
+        const active = btn.dataset.admTab === tab;
+        btn.className = active
+          ? 'adm-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-semibold text-left bg-isbs-blue text-white transition'
+          : 'adm-nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-medium text-left text-slate-700 hover:bg-slate-100 transition';
+      });
+    };
+
+    window.toggleMobileNav = () => document.getElementById('mobileNav').classList.toggle('hidden');
+    window.openModal = id => document.getElementById(id).classList.remove('hidden');
+    window.closeModal = id => document.getElementById(id).classList.add('hidden');
+
+    window.handleHeroSearch = function(e) {
+      e.preventDefault();
+      document.getElementById('donorFilterGroup').value = document.getElementById('heroSearchGroup').value;
+      document.getElementById('donorFilterCity').value = document.getElementById('heroSearchCity').value;
+      switchPublicTab('find-donors');
+      renderFindDonors();
+    };
+
+    window.filterDonorsByGroup = function(group) {
+      document.getElementById('donorFilterGroup').value = group;
+      document.getElementById('donorFilterCity').value = 'ALL';
+      document.getElementById('donorFilterAvail').value = 'ALL';
+      switchPanel('public');
+      switchPublicTab('find-donors');
+      renderFindDonors();
+    };
+
+    window.resetDonorFilters = function() {
+      document.getElementById('donorFilterGroup').value = 'ALL';
+      document.getElementById('donorFilterCity').value = 'ALL';
+      document.getElementById('donorFilterAvail').value = 'ALL';
+      renderFindDonors();
+    };
+
+    window.previewEligibility = function() {
+      const val = document.getElementById('donorLastDateInput').value;
+      const box = document.getElementById('eligibilityPreview');
+      const res = getEligibility(val);
+      if (res.eligible) {
+        box.className = 'text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-md px-3 py-2.5';
+        box.textContent = 'Eligibility: Ready to donate today (90-day standard requirement met).';
+      } else {
+        box.className = 'text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-2.5';
+        box.textContent = `Eligibility: In 90-day cooldown (${res.remaining} days remaining).`;
+      }
+    };
+
+    window.handleAdminLogin = function(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminPasscodeInput').value.trim();
+      const err = document.getElementById('adminLoginError');
+      if (pass === ADMIN_PASSCODE) {
+        isAdminAuthenticated = true;
+        err.classList.add('hidden');
+        document.getElementById('adminPasscodeInput').value = '';
+        document.getElementById('adminLoginView').classList.add('hidden');
+        document.getElementById('adminWorkspaceView').classList.remove('hidden');
+        switchAdminTab('requests');
+        showToast('Signed in to Admin Panel');
+      } else {
+        err.classList.remove('hidden');
+      }
+    };
+
+    window.handleAdminLogout = function() {
+      isAdminAuthenticated = false;
+      switchPanel('public');
+      showToast('Signed out');
+    };
+
+    // Firestore Init
+    function colRef(name) {
+      return collection(db, 'artifacts', appId, 'public', 'data', name);
+    }
+
+    function setDbStatus(live) {
+      const el = document.getElementById('dbStatusBadge');
+      el.innerHTML = live
+        ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live DB'
+        : '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Local Mode';
+    }
+
+    async function seedIfEmpty() {
+      const [rq, dn, dr, ld] = await Promise.all([
+        getDocs(colRef('blood_requests')),
+        getDocs(colRef('donors')),
+        getDocs(colRef('drives')),
+        getDocs(colRef('leads'))
+      ]);
+      if (rq.empty) for (const item of SEED_REQUESTS) await addDoc(colRef('blood_requests'), item);
+      if (dn.empty) for (const item of SEED_DONORS) await addDoc(colRef('donors'), item);
+      if (dr.empty) for (const item of SEED_DRIVES) await addDoc(colRef('drives'), item);
+      if (ld.empty) for (const item of SEED_LEADS) await addDoc(colRef('leads'), item);
+    }
+
+    async function initApp() {
+      try {
+        if (typeof __firebase_config === 'undefined') throw new Error('Missing Firebase config');
+        const app = initializeApp(JSON.parse(__firebase_config));
+        auth = getAuth(app);
+        db = getFirestore(app);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          currentUser = (await signInWithCustomToken(auth, __initial_auth_token)).user;
+        } else {
+          currentUser = (await signInAnonymously(auth)).user;
+        }
+        if (!currentUser) return;
+        await seedIfEmpty();
+        setDbStatus(true);
+
+        onSnapshot(colRef('blood_requests'), snap => {
+          requestsData = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+          renderAll();
+        }, err => console.error(err));
+
+        onSnapshot(colRef('donors'), snap => {
+          donorsData = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.fullName || '').localeCompare(b.fullName || ''));
+          renderAll();
+        }, err => console.error(err));
+
+        onSnapshot(colRef('drives'), snap => {
+          drivesData = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+          renderAll();
+        }, err => console.error(err));
+
+        onSnapshot(colRef('leads'), snap => {
+          leadsData = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order || 99) - (b.order || 99));
+          renderAll();
+        }, err => console.error(err));
+      } catch (e) {
+        setDbStatus(false);
+        requestsData = SEED_REQUESTS.map((x, i) => ({ id: 'local-r-' + i, ...x }));
+        donorsData = SEED_DONORS.map((x, i) => ({ id: 'local-d-' + i, ...x }));
+        drivesData = SEED_DRIVES.map((x, i) => ({ id: 'local-v-' + i, ...x }));
+        leadsData = SEED_LEADS.map((x, i) => ({ id: 'local-l-' + i, ...x }));
+        renderAll();
+      }
+    }
+
+    // Renderers
+    function renderAll() {
+      const openReqs = requestsData.filter(r => r.status === 'Open').length;
+      const areas = new Set([...donorsData.map(d => d.city), ...requestsData.map(r => r.city)].filter(Boolean));
+      document.getElementById('statDonors').textContent = donorsData.length;
+      document.getElementById('statRequests').textContent = openReqs;
+      document.getElementById('statAreas').textContent = areas.size;
+
+      // Blood group tiles
+      document.getElementById('bloodGroupTiles').innerHTML = BLOOD_GROUPS.map(bg => {
+        const count = donorsData.filter(d => d.bloodGroup === bg).length;
+        return `
+          <button onclick="filterDonorsByGroup('${bg}')" class="panel-card p-4 text-center hover:border-isbs-red hover:bg-red-50/40 transition group">
+            <div class="text-xl font-bold text-isbs-red group-hover:scale-105 transition">${bg}</div>
+            <div class="text-[11px] font-medium text-slate-500 mt-1">${count} donor${count === 1 ? '' : 's'}</div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('homeRequestsGrid').innerHTML = requestsData.filter(r => r.status === 'Open').slice(0, 3).map(requestCardHtml).join('') ||
+        '<div class="col-span-full panel-card p-6 text-center text-sm text-slate-500">No open requests right now.</div>';
+
+      document.getElementById('homeDonorsGrid').innerHTML = donorsData.slice(0, 4).map(donorCardHtml).join('');
+      renderFindDonors();
+      renderRequestsBoard();
+      renderDrives();
+      renderLeads();
+      renderAdminRequests();
+      renderAdminDonors();
+      renderAdminDrives();
+      renderAdminLeads();
+    }
+
+    function requestCardHtml(r) {
+      const urgCls = r.urgency === 'Critical' ? 'bg-isbs-red text-white' : r.urgency === 'Urgent' ? 'bg-amber-100 text-amber-900 border border-amber-200' : 'bg-slate-100 text-slate-700 border border-slate-200';
+      const stCls = r.status === 'Fulfilled' ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-isbs-blue bg-blue-50 border-blue-200';
+      return `
+        <article class="panel-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-md bg-isbs-red text-white font-bold text-sm flex items-center justify-center flex-shrink-0">${escapeHtml(r.bloodGroup)}</div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm">${escapeHtml(r.patientName)}</h3>
+                  <div class="text-xs text-slate-500">${escapeHtml(r.units)} Unit(s) needed</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${urgCls}">${escapeHtml(r.urgency)}</span>
+            </div>
+            <div class="space-y-1.5 text-xs text-slate-600 pt-3 border-t border-slate-100">
+              <div class="flex items-center gap-2"><i class="fa-regular fa-hospital text-slate-400 w-3.5"></i><span>${escapeHtml(r.hospital)}, ${escapeHtml(r.city || 'Mirpur')}</span></div>
+              <div class="flex items-center gap-2"><i class="fa-solid fa-phone text-slate-400 w-3.5"></i><span class="font-mono">${escapeHtml(maskPhone(r.phone))}</span></div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded border text-[11px] font-semibold ${stCls}">${escapeHtml(r.status)}</span>
+            <button onclick="openModal('requestModal')" class="text-xs font-semibold text-isbs-blue hover:underline">Share / Help</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function donorCardHtml(d) {
+      const el = getEligibility(d.lastDonationDate);
+      return `
+        <article class="panel-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="w-10 h-10 rounded-md bg-isbs-blue text-white font-bold text-xs flex items-center justify-center">${escapeHtml(d.bloodGroup)}</div>
+              ${el.eligible
+                ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Ready</span>'
+                : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">Cooldown (${el.remaining}d)</span>`}
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">${escapeHtml(d.fullName)}</h3>
+            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(d.city)} &bull; ${escapeHtml(d.department || 'Volunteer')}</div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span class="font-mono">${escapeHtml(maskPhone(d.phone))}</span>
+            <span>${escapeHtml(d.totalDonations || 0)} donation(s)</span>
+          </div>
+        </article>
+      `;
+    }
+
+    window.renderFindDonors = function() {
+      const g = document.getElementById('donorFilterGroup').value;
+      const c = document.getElementById('donorFilterCity').value;
+      const a = document.getElementById('donorFilterAvail').value;
+      const list = donorsData.filter(d => {
+        const el = getEligibility(d.lastDonationDate);
+        return (g === 'ALL' || d.bloodGroup === g) &&
+               (c === 'ALL' || d.city === c) &&
+               (a === 'ALL' || (a === 'READY' ? el.eligible : !el.eligible));
+      });
+      document.getElementById('findDonorsGrid').innerHTML = list.length
+        ? list.map(donorCardHtml).join('')
+        : '<div class="col-span-full panel-card p-8 text-center text-sm text-slate-500">No donors match your selected filters.</div>';
+    };
+
+    window.renderRequestsBoard = function() {
+      const g = document.getElementById('reqFilterGroup').value;
+      const u = document.getElementById('reqFilterUrgency').value;
+      const s = document.getElementById('reqFilterStatus').value;
+      const list = requestsData.filter(r =>
+        (g === 'ALL' || r.bloodGroup === g) &&
+        (u === 'ALL' || r.urgency === u) &&
+        (s === 'ALL' || r.status === s)
+      );
+      document.getElementById('requestsBoardGrid').innerHTML = list.length
+        ? list.map(requestCardHtml).join('')
+        : '<div class="col-span-full panel-card p-8 text-center text-sm text-slate-500">No blood requests found.</div>';
+    };
+
+    function renderDrives() {
+      document.getElementById('drivesGrid').innerHTML = drivesData.length ? drivesData.map(v => `
+        <article class="panel-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${v.status === 'Upcoming' ? 'bg-blue-50 text-isbs-blue border-blue-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}">${escapeHtml(v.status)}</span>
+              <span class="text-xs text-slate-500">${escapeHtml(v.date)}</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">${escapeHtml(v.title)}</h3>
+            <p class="text-xs text-slate-600"><i class="fa-solid fa-location-dot text-isbs-red mr-1.5"></i>${escapeHtml(v.venue)}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-600">Registered: <strong class="text-slate-900">${escapeHtml(v.registrations || 0)}</strong></span>
+            ${v.status === 'Upcoming'
+              ? `<button onclick="incrementDriveReg('${escapeHtml(v.id)}')" class="font-semibold text-isbs-blue hover:underline">+ Mark Interest</button>`
+              : '<span class="text-slate-400">Completed</span>'}
+          </div>
+        </article>
+      `).join('') : '<div class="col-span-full panel-card p-8 text-center text-sm text-slate-500">No drives scheduled.</div>';
+    }
+
+    function renderLeads() {
+      const html = leadsData.map(l => {
+        const init = initialsFromName(l.name);
+        return `
+          <article class="panel-card p-6 flex items-center gap-4">
+            <img src="${escapeHtml(l.imageUrl)}"
+                 onerror="this.onerror=null; this.src='https://placehold.co/160x160/0B2D78/FFFFFF?text=${encodeURIComponent(init)}';"
+                 alt="${escapeHtml(l.name)}"
+                 class="w-16 h-16 rounded-full object-cover border-2 border-isbs-maroon flex-shrink-0" />
+            <div class="min-w-0">
+              <h3 class="font-bold text-slate-900 text-base truncate">${escapeHtml(l.name)}</h3>
+              <div class="text-sm font-semibold text-isbs-red">${escapeHtml(l.role)}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(l.session)}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      document.getElementById('homeLeadsGrid').innerHTML = html;
+      document.getElementById('aboutLeadsGrid').innerHTML = html;
+    }
+
+    // Admin Renderers
+    function renderAdminRequests() {
+      document.getElementById('adminRequestsBody').innerHTML = requestsData.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4">
+            <div class="font-semibold text-slate-900">${escapeHtml(r.patientName)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(r.hospital)}, ${escapeHtml(r.city || 'Mirpur')} (${escapeHtml(r.units)}u)</div>
+          </td>
+          <td class="py-3 px-4 font-bold text-isbs-red">${escapeHtml(r.bloodGroup)}</td>
+          <td class="py-3 px-4 text-xs">${escapeHtml(r.urgency)}</td>
+          <td class="py-3 px-4 font-mono text-xs text-slate-900">${escapeHtml(r.phone)}</td>
+          <td class="py-3 px-4">
+            <select onchange="updateRequestStatus('${escapeHtml(r.id)}', this.value)" class="text-xs border border-slate-300 rounded px-2 py-1 bg-white">
+              <option value="Open" ${r.status === 'Open' ? 'selected' : ''}>Open</option>
+              <option value="Fulfilled" ${r.status === 'Fulfilled' ? 'selected' : ''}>Fulfilled</option>
+            </select>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="deleteDocById('blood_requests','${escapeHtml(r.id)}')" class="text-xs font-semibold text-isbs-red hover:underline">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.renderAdminDonors = function() {
+      const q = (document.getElementById('adminDonorSearch').value || '').toLowerCase().trim();
+      const list = donorsData.filter(d => !q ||
+        (d.fullName || '').toLowerCase().includes(q) ||
+        (d.city || '').toLowerCase().includes(q) ||
+        (d.bloodGroup || '').toLowerCase().includes(q)
+      );
+      document.getElementById('adminDonorsBody').innerHTML = list.map(d => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4">
+            <div class="font-semibold text-slate-900">${escapeHtml(d.fullName)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(d.city)} &bull; ${escapeHtml(d.department || '')}</div>
+          </td>
+          <td class="py-3 px-4 font-bold text-isbs-red">${escapeHtml(d.bloodGroup)}</td>
+          <td class="py-3 px-4 font-mono text-xs text-slate-900">${escapeHtml(d.phone)}</td>
+          <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(d.lastDonationDate || 'Never')}</td>
+          <td class="py-3 px-4 font-semibold text-isbs-blue">${escapeHtml(d.totalDonations || 0)}</td>
+          <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
+            <button onclick="logDonation('${escapeHtml(d.id)}')" class="text-xs font-semibold text-isbs-blue hover:underline">Log Donation</button>
+            <button onclick="deleteDocById('donors','${escapeHtml(d.id)}')" class="text-xs font-semibold text-isbs-red hover:underline">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    };
+
+    function renderAdminDrives() {
+      document.getElementById('adminDrivesBody').innerHTML = drivesData.map(v => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(v.title)}</td>
+          <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(v.date)} &bull; ${escapeHtml(v.venue)}</td>
+          <td class="py-3 px-4 text-xs font-semibold">${escapeHtml(v.registrations || 0)}</td>
+          <td class="py-3 px-4">
+            <select onchange="updateDriveStatus('${escapeHtml(v.id)}', this.value)" class="text-xs border border-slate-300 rounded px-2 py-1 bg-white">
+              <option value="Upcoming" ${v.status === 'Upcoming' ? 'selected' : ''}>Upcoming</option>
+              <option value="Completed" ${v.status === 'Completed' ? 'selected' : ''}>Completed</option>
+            </select>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="deleteDocById('drives','${escapeHtml(v.id)}')" class="text-xs font-semibold text-isbs-red hover:underline">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAdminLeads() {
+      document.getElementById('adminLeadsList').innerHTML = leadsData.map(l => `
+        <form onsubmit="saveLead(event, '${escapeHtml(l.id)}')" class="p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Name</label>
+            <input name="name" value="${escapeHtml(l.name)}" required class="input-field py-1.5 text-xs" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Title</label>
+            <input name="role" value="${escapeHtml(l.role)}" required class="input-field py-1.5 text-xs" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Session</label>
+            <input name="session" value="${escapeHtml(l.session)}" required class="input-field py-1.5 text-xs" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Photo URL</label>
+            <input name="imageUrl" value="${escapeHtml(l.imageUrl)}" required class="input-field py-1.5 text-xs" />
+          </div>
+          <div class="sm:col-span-1">
+            <button type="submit" class="w-full py-1.5 rounded-md bg-isbs-blue hover:bg-isbs-blueDark text-white text-xs font-semibold">Save</button>
+          </div>
+        </form>
+      `).join('');
+    }
+
+    // CRUD Actions
+    window.handleAddRequest = async function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const docObj = {
+        patientName: fd.get('patientName').trim(),
+        bloodGroup: fd.get('bloodGroup'),
+        units: Number(fd.get('units')) || 1,
+        hospital: fd.get('hospital').trim(),
+        city: fd.get('city'),
+        urgency: fd.get('urgency'),
+        phone: fd.get('phone').trim(),
+        status: 'Open',
+        createdAt: new Date().toISOString()
+      };
+      if (db && currentUser) await addDoc(colRef('blood_requests'), docObj);
+      else { requestsData.unshift({ id: 'local-' + Date.now(), ...docObj }); renderAll(); }
+      e.target.reset();
+      closeModal('requestModal');
+      showToast('Blood request posted');
+    };
+
+    window.handleAddDonor = async function(e, fromAdmin = false) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const lastDate = fd.get('lastDonationDate') || '';
+      const docObj = {
+        fullName: fd.get('fullName').trim(),
+        department: fd.get('department').trim(),
+        bloodGroup: fd.get('bloodGroup'),
+        city: fd.get('city'),
+        phone: fd.get('phone').trim(),
+        lastDonationDate: lastDate,
+        totalDonations: lastDate ? 1 : 0
+      };
+      if (db && currentUser) await addDoc(colRef('donors'), docObj);
+      else { donorsData.push({ id: 'local-' + Date.now(), ...docObj }); renderAll(); }
+      e.target.reset();
+      if (fromAdmin) closeModal('adminDonorModal');
+      else previewEligibility();
+      showToast('Donor registered successfully');
+    };
+
+    window.handleAddDrive = async function(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const docObj = {
+        title: fd.get('title').trim(),
+        date: fd.get('date'),
+        venue: fd.get('venue').trim(),
+        registrations: Number(fd.get('registrations')) || 0,
+        status: fd.get('status')
+      };
+      if (db && currentUser) await addDoc(colRef('drives'), docObj);
+      else { drivesData.push({ id: 'local-' + Date.now(), ...docObj }); renderAll(); }
+      e.target.reset();
+      closeModal('driveModal');
+      showToast('Drive added');
+    };
+
+    window.updateRequestStatus = async function(id, status) {
+      if (db && currentUser) await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'blood_requests', id), { status });
+      else { const r = requestsData.find(x => x.id === id); if (r) r.status = status; renderAll(); }
+      showToast(`Request marked ${status}`);
+    };
+
+    window.updateDriveStatus = async function(id, status) {
+      if (db && currentUser) await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'drives', id), { status });
+      else { const v = drivesData.find(x => x.id === id); if (v) v.status = status; renderAll(); }
+      showToast(`Drive marked ${status}`);
+    };
+
+    window.incrementDriveReg = async function(id) {
+      const v = drivesData.find(x => x.id === id);
+      if (!v) return;
+      const next = (Number(v.registrations) || 0) + 1;
+      if (db && currentUser) await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'drives', id), { registrations: next });
+      else { v.registrations = next; renderAll(); }
+      showToast('Interest recorded');
+    };
+
+    window.logDonation = async function(id) {
+      const d = donorsData.find(x => x.id === id);
+      if (!d) return;
+      const today = new Date().toISOString().split('T')[0];
+      const next = (Number(d.totalDonations) || 0) + 1;
+      if (db && currentUser) await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'donors', id), { lastDonationDate: today, totalDonations: next });
+      else { d.lastDonationDate = today; d.totalDonations = next; renderAll(); }
+      showToast(`Donation logged for ${d.fullName} (90-day cooldown started)`);
+    };
+
+    window.saveLead = async function(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const upd = {
+        name: fd.get('name').trim(),
+        role: fd.get('role').trim(),
+        session: fd.get('session').trim(),
+        imageUrl: fd.get('imageUrl').trim()
+      };
+      if (db && currentUser) await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leads', id), upd);
+      else { const l = leadsData.find(x => x.id === id); if (l) Object.assign(l, upd); renderAll(); }
+      showToast('Lead updated');
+    };
+
+    window.deleteDocById = async function(colName, id) {
+      if (db && currentUser) await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', colName, id));
+      else {
+        if (colName === 'blood_requests') requestsData = requestsData.filter(x => x.id !== id);
+        if (colName === 'donors') donorsData = donorsData.filter(x => x.id !== id);
+        if (colName === 'drives') drivesData = drivesData.filter(x => x.id !== id);
+        renderAll();
+      }
+      showToast('Record deleted');
+    };
+
+    // Formula-Injection-Safe CSV Exports
+    window.exportDonorsCSV = function() {
+      const rows = [
+        ['Full Name', 'Department', 'Blood Group', 'City', 'Phone', 'Last Donation', 'Total Donations', 'Eligible'],
+        ...donorsData.map(d => [d.fullName, d.department, d.bloodGroup, d.city, d.phone, d.lastDonationDate || 'Never', d.totalDonations || 0, getEligibility(d.lastDonationDate).eligible ? 'Yes' : 'No'])
+      ];
+      downloadCsv(rows, 'ISBS_MUST_Donors.csv');
+      showToast('Donors CSV exported');
+    };
+
+    window.exportRequestsCSV = function() {
+      const rows = [
+        ['Patient Name', 'Blood Group', 'Units', 'Hospital', 'City', 'Urgency', 'Phone', 'Status'],
+        ...requestsData.map(r => [r.patientName, r.bloodGroup, r.units, r.hospital, r.city || 'Mirpur', r.urgency, r.phone, r.status])
+      ];
+      downloadCsv(rows, 'ISBS_MUST_Blood_Requests.csv');
+      showToast('Blood Requests CSV exported');
+    };
+
+    function downloadCsv(rows, filename) {
+      const csv = rows.map(r => r.map(csvCell).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    switchPublicTab('home');
+    initApp();
+  </script>
+</body>
+</html>
